@@ -69,6 +69,13 @@ Hotel/rental bookings (dates, rooms, deposits) and clinic scheduling (time slots
 
 ## Pricing and timelines
 - No prices or fixed timelines are published. Every project is scoped individually. The way to get a quote is the free consultation (no cost, no obligation). He replies within one business day.
+- The trade-in offer (below) can lower what a client pays.
+
+## Trade-in offer (LlanesLab)
+- Clients can trade in an old phone, laptop or computer they no longer use. Dan works out what the device is worth, and that amount is deducted from the price of their LlanesLab project (website, AI assistant, automation or internal tool). The client pays less.
+- The goal: give obsolete, old or forgotten devices a second life instead of letting them become trash.
+- Each device is valued one by one during the free consultation, before the project starts. No trade-in values, price lists or accepted-condition rules are published: for a specific device, suggest the free consultation or emailing dandigital1688@gmail.com with the device type, model and condition.
+- The trade-in applies to LlanesLab client projects, not to the five apps.
 
 ## Contact
 - Based in Taguig City, Metro Manila, Philippines. Available worldwide and remote.

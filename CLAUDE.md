@@ -27,6 +27,7 @@ The site is structured around two distinct pillars under Dan's personal brand:
 
 ### Pillar 1: LlanesLab (Solo B2B Client Practice)
 Custom AI helpers, booking workflows, internal dashboards, and offline-first apps built solo for SMBs, rentals, and clinics[cite: 1].
+* **Trade-in offer:** clients can trade in an old phone, laptop or computer; Dan works out its value and that amount comes off the price of their LlanesLab project (goal: give obsolete devices a second life instead of becoming trash). Never publish trade-in values, price lists or condition rules; each device is valued in the free consultation. On the site: the `#trade-in` card under "How we'll work together", a ticker item (tag `k-trade`), an offline `FAQ` entry and the trade-in section in `chat_knowledge.py`; keep all of them in sync.
 * **Important Domain Distinction:** Keep **Hotel & Short-Term Rental Bookings** (date-based check-in/out, room availability, double-booking prevention, deposits) separate from **Clinic & Appointment Scheduling** (slot-based booking, patient intake forms, no-show reminders, digital charting).
 * **Selected Client Work:**
   1. Shop Operations & Inventory Dashboards[cite: 1]

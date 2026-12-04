@@ -221,6 +221,7 @@
     .k-free { color: #34D399; border-color: rgba(52,211,153,.45); background: rgba(16,185,129,.10); }
     .k-live { color: #60A5FA; border-color: rgba(96,165,250,.45); background: rgba(59,130,246,.10); }
     .k-beta { color: #FBBF24; border-color: rgba(251,191,36,.40); background: rgba(251,191,36,.08); }
+    .k-trade { color: #F0ABFC; border-color: rgba(240,171,252,.42); background: rgba(217,70,239,.10); }
     .k-ask  { color: #C4B5FD; border-color: rgba(196,181,253,.40); background: rgba(139,92,246,.10); }
     .k-base { color: #9DA8BB; border-color: rgba(157,168,187,.35); background: rgba(157,168,187,.06); }
     .tb-ic { width: 20px; height: 20px; border-radius: 6px; box-shadow: 0 0 0 1.5px #0B0A22; }
@@ -301,6 +302,8 @@
         <div class="flex shrink-0 items-center gap-5 pr-5">
           <a href="#contact" class="tb-item"><span class="tb-kick k-free">Free</span><span class="tb-text">Consultation for shops, stays &amp; clinics, worldwide — book yours →</span></a>
           <span class="tb-sep" aria-hidden="true">//</span>
+          <a href="#trade-in" class="tb-item"><span class="tb-kick k-trade">Trade-in</span><span class="tb-text">Trade in an old phone or computer and its value comes off your project price →</span></a>
+          <span class="tb-sep" aria-hidden="true">//</span>
           <a href="#apps" class="tb-item"><span class="tb-kick k-live">Live</span><img data-icon="Kalamooo" alt="" class="tb-ic" /><span class="tb-text">Kalamooo is live on the App Store &amp; Google Play</span></a>
           <span class="tb-sep" aria-hidden="true">//</span>
           <a href="#apps" class="tb-item"><span class="tb-kick k-live">Live</span><span class="flex"><img data-icon="Folingoo" alt="" class="tb-ic" /><img data-icon="Roostart" alt="" class="tb-ic -ml-1.5" /><img data-icon="Owolot" alt="" class="tb-ic -ml-1.5" /><img data-icon="Otaroo" alt="" class="tb-ic -ml-1.5" /></span><span class="tb-text">Folingoo, Roostart, Owolot &amp; Otaroo are live on the App Store</span></a>
@@ -314,6 +317,8 @@
         </div>
         <div class="flex shrink-0 items-center gap-5 pr-5" aria-hidden="true" inert>
           <a href="#contact" class="tb-item"><span class="tb-kick k-free">Free</span><span class="tb-text">Consultation for shops, stays &amp; clinics, worldwide — book yours →</span></a>
+          <span class="tb-sep" aria-hidden="true">//</span>
+          <a href="#trade-in" class="tb-item"><span class="tb-kick k-trade">Trade-in</span><span class="tb-text">Trade in an old phone or computer and its value comes off your project price →</span></a>
           <span class="tb-sep" aria-hidden="true">//</span>
           <a href="#apps" class="tb-item"><span class="tb-kick k-live">Live</span><img data-icon="Kalamooo" alt="" class="tb-ic" /><span class="tb-text">Kalamooo is live on the App Store &amp; Google Play</span></a>
           <span class="tb-sep" aria-hidden="true">//</span>
@@ -642,6 +647,27 @@
           <li class="bg-obsidian-2 p-5"><span class="font-display text-3xl font-extrabold text-outline">03</span><p class="mt-3 font-display font-bold text-white">You approve</p><p class="mt-1 text-sm text-zinc-400">Nothing goes live until you're happy.</p></li>
           <li class="bg-obsidian-2 p-5"><span class="font-display text-3xl font-extrabold text-outline">04</span><p class="mt-3 font-display font-bold text-white">Launch &amp; improve</p><p class="mt-1 text-sm text-zinc-400">I set it up with your team and refine it.</p></li>
         </ol>
+      </div>
+
+      <!-- Trade-in offer -->
+      <div id="trade-in" class="mt-16 scroll-mt-24">
+        <div class="relative overflow-hidden rounded-3xl border border-fuchsia-400/25 bg-gradient-to-br from-fuchsia-500/10 via-obsidian-2 to-emerald-500/10 p-6 sm:p-8">
+          <div class="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-fuchsia-500/20 blur-3xl" aria-hidden="true"></div>
+          <div class="pointer-events-none absolute -bottom-20 -left-10 h-56 w-56 rounded-full bg-emerald-500/15 blur-3xl" aria-hidden="true"></div>
+          <div class="relative grid items-center gap-8 lg:grid-cols-[1.2fr_1fr]">
+            <div>
+              <span class="tb-kick k-trade inline-block">Trade-in offer</span>
+              <h3 class="mt-4 font-display text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl">Trade in old tech, <span class="text-outline">pay less.</span></h3>
+              <p class="mt-3 max-w-xl text-zinc-400">Got an old phone, laptop or computer you no longer use? Trade it in. We work out what it's worth, and that amount comes off the price of your LlanesLab project. You pay less, and your old device gets a second life instead of becoming trash.</p>
+              <button type="button" data-trade-cta class="press mt-6 inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-brand-strong px-5 font-semibold text-white hover:bg-brand">Ask about a trade-in in your free consultation →</button>
+            </div>
+            <ol class="grid gap-3">
+              <li class="flex items-start gap-4 rounded-2xl border border-obsidian-line bg-obsidian/70 p-4"><span class="text-2xl" aria-hidden="true">📱</span><div><p class="font-display font-bold text-white">Tell us what you have</p><p class="text-sm text-zinc-400">An old phone, laptop or computer. Mention it in your free consultation.</p></div></li>
+              <li class="flex items-start gap-4 rounded-2xl border border-obsidian-line bg-obsidian/70 p-4"><span class="text-2xl" aria-hidden="true">🏷️</span><div><p class="font-display font-bold text-white">We work out its value</p><p class="text-sm text-zinc-400">Each device is looked at one by one, before your project starts.</p></div></li>
+              <li class="flex items-start gap-4 rounded-2xl border border-obsidian-line bg-obsidian/70 p-4"><span class="text-2xl" aria-hidden="true">♻️</span><div><p class="font-display font-bold text-white">It comes off your price</p><p class="text-sm text-zinc-400">You pay less, and the device gets a second life.</p></div></li>
+            </ol>
+          </div>
+        </div>
       </div>
 
       <!-- Diagnostic & Time-Saved Calculator -->
@@ -1135,6 +1161,12 @@
     calc();
 
     const form = $('#audit-form');
+    $$('[data-trade-cta]').forEach(b => b.addEventListener('click', () => {
+      form.problem.value = 'Trade-in: I have an old device to trade in toward my project';
+      if (!form.message.value.trim()) form.message.value = 'Device(s) I would like to trade in (type, model, condition): ';
+      $('#contact').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => form.message.focus({ preventScroll: true }), 600);
+    }));
     $('#calc-to-form').addEventListener('click', () => {
       form.industry.selectedIndex = problem.industry;
       form.problem.value = problem.title;
@@ -1586,11 +1618,12 @@
       const history = [];
       let live = location.protocol !== 'file:', busy = false;
 
-      const STARTERS = ['What services do you offer?', "What's Dan's experience?", 'Which apps are live?', 'Do you work with clinics?', 'How much does it cost?'];
+      const STARTERS = ['What services do you offer?', "What's Dan's experience?", 'Which apps are live?', 'Do you work with clinics?', 'How much does it cost?', 'Can I trade in an old phone?'];
       const appLine = a => `- **${a.name}** (${a.cat}): App Store ${a.ios}, Google Play ${a.android}`;
       const FAQ = [
         { k: /\b(hi|hello|hey|good (morning|afternoon|evening))\b/, a: () => "Hi! I can tell you about Dan's services, his experience and his five apps. What would you like to know?" },
-        { k: /price|cost|rate|budget|quote|how much|fee|charge|expensive|cheap/, a: () => "Dan doesn't publish fixed prices, because every project is scoped to what you need. The best way to get a quote is the **free consultation**: no cost, no obligation, and he replies within one business day.", cta: 'audit' },
+        { k: /trade.?in|\btrade\b|old (phone|laptop|computer|device|tablet|pc)|used (phone|laptop|computer|device)|second.?hand|swap|recycl|second life/, a: () => "Yes! LlanesLab has a **trade-in offer**. If you have an old phone, laptop or computer you no longer use, you can trade it in: Dan works out what it's worth, and that amount comes off the price of your LlanesLab project. You pay less, and the device gets a second life instead of becoming trash. Each device is valued one by one, so mention it in your **free consultation**.", cta: 'audit' },
+        { k: /price|cost|rate|budget|quote|how much|fee|charge|expensive|cheap/, a: () => "Dan doesn't publish fixed prices, because every project is scoped to what you need. The best way to get a quote is the **free consultation**: no cost, no obligation, and he replies within one business day. You can also lower the cost with the **trade-in offer**: an old phone, laptop or computer you trade in comes off your project price.", cta: 'audit' },
         { k: /how long|timeline|deadline|turnaround|weeks?|months?/, a: () => "There are no fixed timelines; each project is scoped first. You see a **small working draft early**, and nothing goes live until you approve it. The free consultation is the best place to discuss your timing.", cta: 'audit' },
         { k: new RegExp(APPS.map(a => a.name.toLowerCase()).join('|')), a: q => { const hit = APPS.filter(a => q.includes(a.name.toLowerCase())); return hit.map(appLine).join('\n') + "\n\nYou can ask to join a beta with the **Join the beta** button in the apps section."; }, cta: 'beta' },
         { k: /app|ios|android|play store|app store|beta|download|venture|product/, a: () => "Dan built five apps solo, from scratch:\n" + APPS.map(appLine).join('\n') + "\n\nWant to try one? Open the beta sign-up and pick an app.", cta: 'beta' },
