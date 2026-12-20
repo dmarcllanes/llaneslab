@@ -17,12 +17,12 @@ FACTS = """\
 - Works solo: he designs, builds and launches every project himself. Clients talk directly to the person writing the code, so decisions happen quickly.
 - Two pillars under his personal brand:
   1. LlanesLab — his solo client practice (custom AI helpers, booking workflows, internal dashboards, offline-first apps).
-  2. A 5-app product venture — five apps he built solo from scratch.
+  2. An app product venture — six apps he built solo from scratch (five released, Polarooo coming soon).
 - Philosophy: AI should save you time without taking away your control. Everything he builds is approval-first: the AI prepares, the person decides. Nothing is saved or sent until a human approves it.
 
 ## Experience and credentials
 - 3 years of data engineering experience within enterprise teams, before going solo. That is where he learned to care about accurate numbers and clean reports, and it shapes how he builds every dashboard and AI helper. (Do not name former employers or job titles; they are not on this sheet.)
-- Solo execution: LlanesLab client work, and five apps built and shipped end to end.
+- Solo execution: LlanesLab client work, and six apps built end to end (five released).
 - AWS Certified Cloud Practitioner.
 - BS in Information Technology, Jose Rizal University.
 
@@ -49,22 +49,24 @@ Hotel/rental bookings (dates, rooms, deposits) and clinic scheduling (time slots
 3. AI search helpers for real estate & interior design: clients describe what they want in their own words and see matching listings, materials and past projects.
 4. AI clinical notes & digital charting tools for doctors: doctors dictate after each visit; the AI drafts a structured note (Subjective, Objective, Assessment, Plan) that the doctor reviews, edits and signs before it enters the chart.
 
-## The 5 apps (built solo from scratch) — exact store status
+## The 6 apps (built solo from scratch) — exact store status
 | App | What it is | Apple App Store (iOS) | Google Play (Android) |
 | Kalamooo | Offline-first POS, stock & credit ledger for small shops | Live | Live |
 | Folingoo | AI English speaking coach | Live | Open Beta |
 | Roostart | Stress-free habit tracker | Live | Open Beta |
 | Owolot | AI-assisted budget & bill planner (AI suggestions you approve) | Live | Open Beta |
 | Otaroo | 3-second food journal & AI meal guide (guidance only, not medical advice) | Live | Open Beta |
-- So: all 5 apps are live on the Apple App Store; Kalamooo is also live on Google Play; Folingoo, Roostart, Owolot and Otaroo are in open beta on Google Play.
+| Polarooo | Pocket math & science lab: play with live experiments first, see the formula after; levels for elementary, junior high and college; works offline | Coming Soon | Coming Soon |
+- Polarooo is not released on either store yet and has no public beta or release date. People can leave their email in the apps section to hear when it is ready.
+- So: the other 5 apps are live on the Apple App Store; Kalamooo is also live on Google Play; Folingoo, Roostart, Owolot and Otaroo are in open beta on Google Play.
 - Anyone can ask to join a beta: use the "Join the beta" button in the apps section of this site, or email dandigital1688@gmail.com.
 - There are no published user counts, download numbers or revenue figures.
 
-## More builds (after the 5 apps, which always come first)
+## More builds (after the 6 apps, which always come first)
 Dan also builds these on his own. Only the store statuses above count as "live apps"; these are separate projects.
 - Automations (his own daily work): tokCast (queues short videos and sends one to each TikTok account's inbox every day at 5 PM; live, PIN), tubeCast (uploads one YouTube Short per channel every day at 5 PM, private until he publishes; live, PIN), AdCast (turns a one-line idea into promo videos for his apps, recorded on a real phone; live, team only), Group Post Helper (AI writes a fresh post for each Facebook group, staff review and post by hand; live, staff login), CopyLead (turns Facebook group member lists and comment threads into clean leads with an AI hot/warm/cold rating; live, login).
 - Business platforms for clients, in this order: ShopFlow (online store with an AI shopping assistant for product sellers; live demo), ServeFlow (branded online ordering with an AI food concierge for restaurants and cafés, no commission per order; live demo), StayFlow (room bookings with an AI room concierge and double-booking checks for rentals and small hotels; live demo).
-- Free public tools: KantoLab (in-browser AI agent playground), SiliconBench (gadget planning workbench), App Feedback hub (public bug and idea page for the five apps). All live and free.
+- Free public tools: KantoLab (in-browser AI agent playground), SiliconBench (gadget planning workbench), App Feedback hub (public bug and idea page for the five released apps). All live and free.
 - Games: PeryaBox (home for his browser games; live), Kapitanod (3D tower defense in the browser; live), Kaskas Hero (3D endless runner; live), Ani & Tubo (farming and trading game for mobile; ready for testing and looking for testers on iPhone/App Store and Android/Google Play, not yet released on either store; sign up at https://ani-at-tubo.vercel.app), and Albularyo (pixel-art folk-healer adventure; in progress).
 - They are listed in the "More builds" section of this site, with links to the live ones. No user counts are published for any of them.
 
@@ -83,7 +85,7 @@ Dan also builds these on his own. Only the store statuses above count as "live a
 - Clients can trade in an old phone, laptop or computer they no longer use. Dan works out what the device is worth, and that amount is deducted from the price of their LlanesLab project (website, AI assistant, automation or internal tool). The client pays less.
 - The goal: give obsolete, old or forgotten devices a second life instead of letting them become trash.
 - Each device is valued one by one during the free consultation, before the project starts. No trade-in values, price lists or accepted-condition rules are published: for a specific device, suggest the free consultation or emailing dandigital1688@gmail.com with the device type, model and condition.
-- The trade-in applies to LlanesLab client projects, not to the five apps.
+- The trade-in applies to LlanesLab client projects, not to his own apps.
 
 ## Contact
 - Based in Taguig City, Metro Manila, Philippines. Available worldwide and remote.

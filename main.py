@@ -48,7 +48,7 @@ app = fast_app(
 rt = app.route
 
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
-APPS = {"Kalamooo", "Folingoo", "Roostart", "Owolot", "Otaroo"}
+APPS = {"Kalamooo", "Folingoo", "Roostart", "Owolot", "Otaroo", "Polarooo"}
 INDUSTRIES = {
     "Retail Shop / Small Business",
     "Hotel, Resort or Short-Term Rental",
