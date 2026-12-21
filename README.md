@@ -9,12 +9,12 @@ uv run python main.py   # http://localhost:5001
 
 - `POST /api/audit` and `POST /api/beta` store form submissions in `data/*.jsonl` (git-ignored).
 - `index.html` still works on its own (static hosting / opened as a file): forms fall back to `mailto:`.
-- `POST /api/chat` powers the "Ask about Dan" chatbot with Claude (`claude-opus-5-5`, low effort), grounded only in `chat_knowledge.py`.
+- `POST /api/chat` powers the "Ask about Dan" chatbot with Google Gemini (`gemini-3.5-flash-lite`, low thinking, free tier), grounded only in `chat_knowledge.py`.
 
 ## Chatbot setup
 
 ```bash
-export ANTHROPIC_API_KEY=sk-ant-...   # get one at https://platform.claude.com
+export GEMINI_API_KEY=...   # get one at https://aistudio.google.com (Get API key)
 uv run python main.py
 ```
 
@@ -35,7 +35,8 @@ npx vercel --prod         # production deploy
 
 Environment variables (Vercel → Project → Settings → Environment Variables):
 
-- `ANTHROPIC_API_KEY`: turns on live chatbot answers. Without it the chat uses the offline FAQ.
+- `GEMINI_API_KEY`: turns on live chatbot answers. Without it, or if the free-tier daily limit is reached, the chat uses the offline FAQ.
+  On the free tier Google may use the questions to improve its products; a paid (billing-enabled) key stops that.
 - `SESSION_SECRET` (optional): any long random string, for stable sessions across instances.
 
 On Vercel, consultation (`/api/audit`) and beta form submissions are **not stored on disk** (the server's disk is

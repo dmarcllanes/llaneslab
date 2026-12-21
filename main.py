@@ -3,8 +3,8 @@
 - `/`           serves the single-file portfolio (index.html stays portable / zero-build).
 - `/api/audit`  stores free consultation requests.
 - `/api/beta`   stores app beta invite requests.
-- `/api/chat`   "Ask about Dan" chatbot, powered by Claude and grounded in chat_knowledge.py.
-                Needs ANTHROPIC_API_KEY. Without it the endpoint answers 503 + fallback, and the
+- `/api/chat`   "Ask about Dan" chatbot, powered by Google Gemini and grounded in chat_knowledge.py.
+                Needs GEMINI_API_KEY (from Google AI Studio). Without it the endpoint answers 503 + fallback, and the
                 page switches to its built-in offline FAQ answers.
 
 Submissions are appended to data/*.jsonl (git-ignored). If the page is opened
@@ -21,7 +21,9 @@ from collections import defaultdict, deque
 from datetime import datetime, timezone
 from pathlib import Path
 
-import anthropic
+from google import genai
+from google.genai import errors as genai_errors
+from google.genai import types as genai_types
 
 from fasthtml.common import fast_app, serve
 from starlette.requests import Request
@@ -154,12 +156,12 @@ async def beta(req: Request):
 
 
 # ---------------------------------------------------------------- chatbot
-CHAT_MODEL = "claude-opus-5-5"
+CHAT_MODEL = "gemini-3.5-flash-lite"   # stable, fast, on the Gemini free tier
 CHAT_MAX_TURNS = 12          # only the most recent messages are sent
 CHAT_MAX_CHARS = 800         # per visitor message
 CHAT_LIMIT = (20, 600)       # 20 messages per visitor per 10 minutes
 _chat_hits: dict[str, deque] = defaultdict(deque)
-_chat_client: anthropic.AsyncAnthropic | None = None
+_chat_client: genai.Client | None = None
 
 
 def _fallback(status: int = 503) -> JSONResponse:
@@ -206,37 +208,44 @@ async def chat(req: Request):
         return _bad(f"Please send a question under {CHAT_MAX_CHARS} characters.")
     if _rate_limited(req):
         return JSONResponse({"ok": False, "error": "You've sent a lot of questions. Please wait a few minutes, or email dandigital1688@gmail.com."}, status_code=429)
+    if not os.environ.get("GEMINI_API_KEY"):
+        return _fallback()                      # no API key: the page uses its offline FAQ
+    # Gemini calls the assistant role "model".
+    contents = [
+        genai_types.Content(role="model" if m["role"] == "assistant" else "user",
+                            parts=[genai_types.Part.from_text(text=m["content"])])
+        for m in msgs
+    ]
     try:
-        _chat_client = _chat_client or anthropic.AsyncAnthropic()
-        resp = await _chat_client.beta.messages.create(
+        _chat_client = _chat_client or genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+        resp = await _chat_client.aio.models.generate_content(
             model=CHAT_MODEL,
-            max_tokens=4000,
-            output_config={"effort": "low"},  # short, factual chat replies
-            # If Claude declines a request, the API retries it on a fallback model in the same call.
-            betas=["server-side-fallback-2026-07-01"],
-            fallbacks="default",
-            system=[{"type": "text", "text": SYSTEM_PROMPT, "cache_control": {"type": "ephemeral"}}],
-            messages=msgs,
+            contents=contents,
+            config=genai_types.GenerateContentConfig(
+                system_instruction=SYSTEM_PROMPT,
+                max_output_tokens=1500,
+                thinking_config=genai_types.ThinkingConfig(thinking_level=genai_types.ThinkingLevel.LOW),
+            ),
         )
-    except (anthropic.AuthenticationError, anthropic.PermissionDeniedError):
-        return _fallback()                      # no or invalid API key: use the offline FAQ
-    except anthropic.RateLimitError:
+    except genai_errors.ClientError as e:      # bad/expired key (400/401/403), free-tier limit (429)
+        print(f"[chat] Gemini client error {e.code}: {e.message}")
         return _fallback()
-    except anthropic.APIStatusError as e:
-        print(f"[chat] API error {e.status_code}: {e.message}")
+    except genai_errors.ServerError as e:
+        print(f"[chat] Gemini server error {e.code}: {e.message}")
         return _fallback()
-    except anthropic.APIConnectionError:
+    except genai_errors.APIError as e:
+        print(f"[chat] Gemini error {e.code}: {e.message}")
         return _fallback()
-    except anthropic.AnthropicError as e:
-        print(f"[chat] client error: {e}")
+    except Exception as e:                      # network trouble etc.: never break the page
+        print(f"[chat] Gemini call failed: {e!r}")
         return _fallback()
-    except TypeError as e:                      # SDK raises this when no credentials are configured
-        if "authentication" not in str(e):
-            raise
-        return _fallback()
-    if resp.stop_reason == "refusal":
+    cand = resp.candidates[0] if resp.candidates else None
+    reason = cand.finish_reason if cand else None
+    if reason in (genai_types.FinishReason.SAFETY, genai_types.FinishReason.PROHIBITED_CONTENT,
+                  genai_types.FinishReason.BLOCKLIST, genai_types.FinishReason.SPII) or (
+            not cand and resp.prompt_feedback and resp.prompt_feedback.block_reason):
         return JSONResponse({"ok": True, "reply": "I can only help with questions about Dan's work, services and apps. What would you like to know?"})
-    reply = "".join(b.text for b in resp.content if b.type == "text").strip()
+    reply = (resp.text or "").strip()
     if not reply:
         return _fallback()
     return JSONResponse({"ok": True, "reply": reply})
