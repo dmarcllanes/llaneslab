@@ -156,7 +156,7 @@ async def beta(req: Request):
 
 
 # ---------------------------------------------------------------- chatbot
-CHAT_MODEL = "gemini-3.5-flash-lite"   # stable, fast, on the Gemini free tier
+CHAT_MODELS = ("gemini-3.5-flash-lite", "gemini-3.1-flash-lite")  # stable, free tier; the second is tried once if the first is busy (5xx)
 CHAT_MAX_TURNS = 12          # only the most recent messages are sent
 CHAT_MAX_CHARS = 800         # per visitor message
 CHAT_LIMIT = (20, 600)       # 20 messages per visitor per 10 minutes
@@ -216,28 +216,29 @@ async def chat(req: Request):
                             parts=[genai_types.Part.from_text(text=m["content"])])
         for m in msgs
     ]
-    try:
-        _chat_client = _chat_client or genai.Client(api_key=os.environ["GEMINI_API_KEY"])
-        resp = await _chat_client.aio.models.generate_content(
-            model=CHAT_MODEL,
-            contents=contents,
-            config=genai_types.GenerateContentConfig(
-                system_instruction=SYSTEM_PROMPT,
-                max_output_tokens=1500,
-                thinking_config=genai_types.ThinkingConfig(thinking_level=genai_types.ThinkingLevel.LOW),
-            ),
-        )
-    except genai_errors.ClientError as e:      # bad/expired key (400/401/403), free-tier limit (429)
-        print(f"[chat] Gemini client error {e.code}: {e.message}")
-        return _fallback()
-    except genai_errors.ServerError as e:
-        print(f"[chat] Gemini server error {e.code}: {e.message}")
-        return _fallback()
-    except genai_errors.APIError as e:
-        print(f"[chat] Gemini error {e.code}: {e.message}")
-        return _fallback()
-    except Exception as e:                      # network trouble etc.: never break the page
-        print(f"[chat] Gemini call failed: {e!r}")
+    _chat_client = _chat_client or genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+    config = genai_types.GenerateContentConfig(
+        system_instruction=SYSTEM_PROMPT,
+        max_output_tokens=1500,
+        thinking_config=genai_types.ThinkingConfig(thinking_level=genai_types.ThinkingLevel.LOW),
+    )
+    resp = None
+    for model in CHAT_MODELS:
+        try:
+            resp = await _chat_client.aio.models.generate_content(model=model, contents=contents, config=config)
+            break
+        except genai_errors.ServerError as e:  # "high demand" and other 5xx: try the next model
+            print(f"[chat] Gemini {model} server error {e.code}: {e.message}")
+        except genai_errors.ClientError as e:  # bad/expired key (400/401/403), free-tier limit (429)
+            print(f"[chat] Gemini {model} client error {e.code}: {e.message}")
+            return _fallback()
+        except genai_errors.APIError as e:
+            print(f"[chat] Gemini {model} error {e.code}: {e.message}")
+            return _fallback()
+        except Exception as e:                  # network trouble etc.: never break the page
+            print(f"[chat] Gemini {model} call failed: {e!r}")
+            return _fallback()
+    if resp is None:
         return _fallback()
     cand = resp.candidates[0] if resp.candidates else None
     reason = cand.finish_reason if cand else None

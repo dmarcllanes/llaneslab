@@ -9,7 +9,7 @@ uv run python main.py   # http://localhost:5001
 
 - `POST /api/audit` and `POST /api/beta` store form submissions in `data/*.jsonl` (git-ignored).
 - `index.html` still works on its own (static hosting / opened as a file): forms fall back to `mailto:`.
-- `POST /api/chat` powers the "Ask about Dan" chatbot with Google Gemini (`gemini-3.5-flash-lite`, low thinking, free tier), grounded only in `chat_knowledge.py`.
+- `POST /api/chat` powers the "Ask about Dan" chatbot with Google Gemini (`gemini-3.5-flash-lite`, then `gemini-3.1-flash-lite` if it's busy; low thinking, free tier), grounded only in `chat_knowledge.py`.
 
 ## Chatbot setup
 
