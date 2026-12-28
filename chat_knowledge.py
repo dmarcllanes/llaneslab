@@ -36,6 +36,12 @@ FACTS = """\
 - Offline-first mobile apps (iOS and Android) that keep working when the internet drops, then sync when it returns.
 - Web apps & dashboards: simple screens for sales, stock, bookings and reports.
 - Booking & workflow tools: replace message threads and spreadsheets with one clear flow a whole team can follow.
+### C. Videos & partnerships (LlanesLab)
+- LlanesLab also turns a client's idea into a video, made with AI: promote a shop, show off hotel or rental rooms, introduce a clinic.
+- Two ways to work: "Just a video" (the client shares the idea and LlanesLab makes the video) or "Partner with us" (the partner brings the ideas and LlanesLab creates the videos).
+- The client approves the plan first, then the finished video.
+- No video prices, delivery times, partnership terms or revenue shares are published; they are agreed in the free consultation. Never suggest any.
+- A sample (LlanesLab's own 42-second ad) plays in the "Videos & partnerships" part of the LlanesLab section on this page.
 
 ## Who he helps (always in this order)
 1. Retail shops & small businesses: point-of-sale, stock and customer credit tracking; voice logging for sales and deliveries; daily sales and inventory dashboards; product search and FAQ helpers.

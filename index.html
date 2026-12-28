@@ -237,6 +237,7 @@
     .k-free { color: #34D399; border-color: rgba(52,211,153,.45); background: rgba(16,185,129,.10); }
     .k-live { color: #60A5FA; border-color: rgba(96,165,250,.45); background: rgba(59,130,246,.10); }
     .k-beta { color: #FBBF24; border-color: rgba(251,191,36,.40); background: rgba(251,191,36,.08); }
+    .k-video { color: #FDA4AF; border-color: rgba(253,164,175,.42); background: rgba(244,63,94,.10); }
     .k-trade { color: #F0ABFC; border-color: rgba(240,171,252,.42); background: rgba(217,70,239,.10); }
     .k-ask  { color: #C4B5FD; border-color: rgba(196,181,253,.40); background: rgba(139,92,246,.10); }
     .k-base { color: #9DA8BB; border-color: rgba(157,168,187,.35); background: rgba(157,168,187,.06); }
@@ -318,6 +319,8 @@
         <div class="flex shrink-0 items-center gap-5 pr-5">
           <a href="#contact" class="tb-item"><span class="tb-kick k-free">Free</span><span class="tb-text">Consultation for shops, stays &amp; clinics, worldwide — book yours →</span></a>
           <span class="tb-sep" aria-hidden="true">//</span>
+          <a href="#video" class="tb-item"><span class="tb-kick k-video">Video</span><span class="tb-text">You have the idea? We'll make the video. Open for partnerships →</span></a>
+          <span class="tb-sep" aria-hidden="true">//</span>
           <a href="#trade-in" class="tb-item"><span class="tb-kick k-trade">Trade-in</span><span class="tb-text">Trade in an old phone or computer and its value comes off your project price →</span></a>
           <span class="tb-sep" aria-hidden="true">//</span>
           <a href="#apps" class="tb-item"><span class="tb-kick k-live">Live</span><img data-icon="Kalamooo" alt="" class="tb-ic" /><span class="tb-text">Kalamooo is live on the App Store &amp; Google Play</span></a>
@@ -333,6 +336,8 @@
         </div>
         <div class="flex shrink-0 items-center gap-5 pr-5" aria-hidden="true" inert>
           <a href="#contact" class="tb-item"><span class="tb-kick k-free">Free</span><span class="tb-text">Consultation for shops, stays &amp; clinics, worldwide — book yours →</span></a>
+          <span class="tb-sep" aria-hidden="true">//</span>
+          <a href="#video" class="tb-item"><span class="tb-kick k-video">Video</span><span class="tb-text">You have the idea? We'll make the video. Open for partnerships →</span></a>
           <span class="tb-sep" aria-hidden="true">//</span>
           <a href="#trade-in" class="tb-item"><span class="tb-kick k-trade">Trade-in</span><span class="tb-text">Trade in an old phone or computer and its value comes off your project price →</span></a>
           <span class="tb-sep" aria-hidden="true">//</span>
@@ -654,6 +659,40 @@
           <h4 class="mt-4 flex items-start justify-between gap-3 font-display text-lg font-bold text-white"><span><span class="mr-2 font-mono text-xs text-zinc-600">04</span>AI Clinical Notes &amp; Digital Charting Tools for Doctors</span><span class="arrow text-xl text-zinc-500">↗</span></h4>
           <p class="mt-2 text-sm text-zinc-400">Doctors dictate after each visit; the AI drafts a structured chart note that the doctor reviews and signs.</p>
         </article>
+      </div>
+
+      <!-- Videos & partnerships -->
+      <div id="video" class="mt-16 scroll-mt-24">
+        <div class="relative overflow-hidden rounded-3xl border border-rose-400/25 bg-gradient-to-br from-rose-500/10 via-obsidian-2 to-blue-500/10 p-6 sm:p-8">
+          <div class="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-rose-500/15 blur-3xl" aria-hidden="true"></div>
+          <div class="relative grid items-center gap-8 lg:grid-cols-[1.5fr_1fr] [&>*]:min-w-0">
+            <div>
+              <span class="tb-kick k-video inline-block">Videos &amp; partnerships</span>
+              <h3 class="mt-4 font-display text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl">You have the idea. <span class="text-outline">We'll make the video.</span></h3>
+              <p class="mt-3 max-w-xl text-zinc-400">Send LlanesLab your idea and we turn it into a video, made with AI. Promote your shop, show off your rooms or introduce your clinic. You approve the plan first, then the finished video.</p>
+              <div class="mt-6 grid gap-3 sm:grid-cols-2">
+                <div class="flex flex-col rounded-2xl border border-obsidian-line bg-obsidian/70 p-5">
+                  <span class="text-2xl" aria-hidden="true">🎬</span>
+                  <p class="mt-3 font-display text-lg font-bold text-white">Just a video</p>
+                  <p class="mt-1 flex-1 text-sm text-zinc-400">You need a promo or content video for your business. Tell us the idea and we make it for you.</p>
+                  <button type="button" data-video-cta="video" class="press mt-5 min-h-[48px] w-full rounded-xl bg-brand-strong px-4 font-semibold text-white hover:bg-brand">Get a video →</button>
+                </div>
+                <div class="flex flex-col rounded-2xl border border-obsidian-line bg-obsidian/70 p-5">
+                  <span class="text-2xl" aria-hidden="true">🤝</span>
+                  <p class="mt-3 font-display text-lg font-bold text-white">Partner with us</p>
+                  <p class="mt-1 flex-1 text-sm text-zinc-400">You have ideas to share. You bring them, LlanesLab creates the videos, and we agree together on how it works.</p>
+                  <button type="button" data-video-cta="partner" class="press mt-5 min-h-[48px] w-full rounded-xl border border-obsidian-line bg-obsidian-2 px-4 font-semibold text-white hover:border-brand">Talk about partnering →</button>
+                </div>
+              </div>
+            </div>
+            <figure class="mx-auto w-full max-w-[270px]">
+              <video controls playsinline preload="none" poster="/llaneslab-video.jpg" width="720" height="1280" class="aspect-[9/16] w-full rounded-2xl border border-obsidian-line bg-obsidian object-cover" aria-label="LlanesLab video ad, 42 seconds, with captions on screen">
+                <source src="/llaneslab-video.mp4" type="video/mp4" />
+              </video>
+              <figcaption class="mt-3 text-center text-xs text-zinc-500">Made by LlanesLab. This ad started as one message, too.</figcaption>
+            </figure>
+          </div>
+        </div>
       </div>
 
       <!-- How we work -->
@@ -1213,6 +1252,18 @@
       $('#contact').scrollIntoView({ behavior: 'smooth' });
       setTimeout(() => form.message.focus({ preventScroll: true }), 600);
     }));
+    const VIDEO_ASK = {
+      video: ['Video: I want a video for my business', 'My video idea: '],
+      partner: ['Partnership: I have ideas and want to create videos together', 'My ideas and how I would like to partner: '],
+    };
+    $$('[data-video-cta]').forEach(b => b.addEventListener('click', () => {
+      const [ask, start] = VIDEO_ASK[b.dataset.videoCta];
+      const msg = form.message.value.trim();
+      form.problem.value = ask;
+      if (!msg || Object.values(VIDEO_ASK).some(v => v[1].trim() === msg)) form.message.value = start;
+      $('#contact').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => form.message.focus({ preventScroll: true }), 600);
+    }));
     $('#calc-to-form').addEventListener('click', () => {
       form.industry.selectedIndex = problem.industry;
       form.problem.value = problem.title;
@@ -1680,10 +1731,11 @@
       const history = [];
       let live = location.protocol !== 'file:', busy = false;
 
-      const STARTERS = ['What services do you offer?', "What's Dan's experience?", 'Which apps are live?', 'Do you work with clinics?', 'How much does it cost?', 'Can I trade in an old phone?'];
+      const STARTERS = ['What services do you offer?', "What's Dan's experience?", 'Which apps are live?', 'Do you work with clinics?', 'How much does it cost?', 'Can you make a video for me?', 'Can I trade in an old phone?'];
       const appLine = a => `- **${a.name}** (${a.cat}): App Store ${a.ios}, Google Play ${a.android}`;
       const FAQ = [
         { k: /\b(hi|hello|hey|good (morning|afternoon|evening))\b/, a: () => "Hi! I can tell you about Dan's services, his experience and his six apps. What would you like to know?" },
+        { k: /\bvideos?\b|partner|collab|\bpromo|content idea|\badverts?\b|\bads?\b/, a: () => "Yes! LlanesLab also makes **videos with AI** from your idea, for shops, hotels & rentals, and clinics. There are two ways:\n- **Just a video**: tell us your idea and LlanesLab makes it for you\n- **Partner with us**: you bring the ideas, LlanesLab creates the videos\nYou approve the plan first, then the finished video. Prices and partnership terms are not published; they're agreed in the **free consultation**.", cta: 'audit' },
         { k: /trade.?in|\btrade\b|old (phone|laptop|computer|device|tablet|pc)|used (phone|laptop|computer|device)|second.?hand|swap|recycl|second life/, a: () => "Yes! LlanesLab has a **trade-in offer**. If you have an old phone, laptop or computer you no longer use, you can trade it in: Dan works out what it's worth, and that amount comes off the price of your LlanesLab project. You pay less, and the device gets a second life instead of becoming trash. Each device is valued one by one, so mention it in your **free consultation**.", cta: 'audit' },
         { k: /price|cost|rate|budget|quote|how much|fee|charge|expensive|cheap/, a: () => "Dan doesn't publish fixed prices, because every project is scoped to what you need. The best way to get a quote is the **free consultation**: no cost, no obligation, and he replies within one business day. You can also lower the cost with the **trade-in offer**: an old phone, laptop or computer you trade in comes off your project price.", cta: 'audit' },
         { k: /how long|timeline|deadline|turnaround|weeks?|months?/, a: () => "There are no fixed timelines; each project is scoped first. You see a **small working draft early**, and nothing goes live until you approve it. The free consultation is the best place to discuss your timing.", cta: 'audit' },
@@ -1696,7 +1748,7 @@
         { k: /experience|background|before (going )?solo|previous|past job|history|years|career|data engineer|worked|cv|resume|qualif|certif|aws|degree|educat|university|study/, a: () => "Dan has **3 years of data engineering experience within enterprise teams**, which is where he learned to care about accurate numbers and clean reports. Since going solo he has run LlanesLab and built six apps end to end.\n- AWS Certified Cloud Practitioner\n- BS in Information Technology, Jose Rizal University" },
         { k: /process|how (do|does|would) (we|it|you) work|steps|start|get started|onboard/, a: () => "It goes in four steps:\n- **Free consultation**: where does your week go?\n- **Working draft**: a small version you can try early\n- **You approve**: nothing goes live until you're happy\n- **Launch & improve** with your team", cta: 'audit' },
         { k: /client|portfolio|project|work|case|example|built for/, a: () => "Selected client work:\n- Shop operations & inventory dashboards\n- A delivery & logistics mobile app\n- AI search helpers for real estate & interior design\n- AI clinical notes & digital charting tools for doctors\nTap any project in the LlanesLab section for details." },
-        { k: /service|offer|do you do|help with|build|ai|assistant|chatbot|voice|search|faq|dashboard|offline/, a: () => "Dan leads with **AI building**:\n- Approval-first AI assistants\n- Voice-to-note logging\n- Document & catalog search\n- 24/7 FAQ helpers\nThen **app development**: offline-first mobile apps, web apps & dashboards, and booking & workflow tools. The AI always prepares, and you approve.", cta: 'audit' },
+        { k: /service|offer|do you do|help with|build|ai|assistant|chatbot|voice|search|faq|dashboard|offline/, a: () => "Dan leads with **AI building**:\n- Approval-first AI assistants\n- Voice-to-note logging\n- Document & catalog search\n- 24/7 FAQ helpers\nThen **app development**: offline-first mobile apps, web apps & dashboards, and booking & workflow tools. LlanesLab also makes **videos** from your ideas. The AI always prepares, and you approve.", cta: 'audit' },
         { k: /where|location|based|country|timezone|remote|philippines|manila/, a: () => "Dan is based in **Taguig City, Metro Manila, Philippines**, and works with clients worldwide, fully remote." },
         { k: /contact|email|phone|whatsapp|viber|call|reach|linkedin|github|hire/, a: () => "You can reach Dan at **dandigital1688@gmail.com** (consultations and beta invites), or by phone, WhatsApp or Viber at **(+63) 965-817-4121**. He's also on LinkedIn and GitHub (links in the About section).", cta: 'audit' },
         { k: /who|about|dan|yourself|solo|team|alone/, a: () => "Dan Marc Llanes is a **solopreneur AI builder and app developer** for small businesses, hotels & rentals, and clinics. He designs, builds and launches every project himself, so you always talk to the person writing the code." },
